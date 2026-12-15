@@ -1,13 +1,15 @@
 # Sandbox Streamlit — RANGKA
 
-**RANGKA / contoh awal** untuk latihan menyusun aplikasi Streamlit di browser. Buka `sandbox.html` langsung atau sajikan folder ini lewat server statis; koneksi internet diperlukan untuk memuat Stlite, Python (Pyodide), dan font CDN.
+Buka `sandbox.html` langsung atau sajikan folder ini lewat server statis. Koneksi internet diperlukan untuk Stlite, Pyodide, parser Python, dan font CDN.
 
-Klik **Contoh** untuk memuat Sapa Teman, lalu **Jalankan** (atau Ctrl/Cmd+Enter). Tambahkan komponen lewat palet, pilih item untuk mengubah properti, dan gunakan panah untuk menyusun urutan. **Salin link** membagikan state dan kode di URL hash; **Unduh .html** membuat halaman HTML yang menjalankan kode melalui CDN Stlite.
+Klik **Contoh** untuk memuat Sapa Teman. Klik **Jalankan** untuk melihat aplikasi; susun komponen dan ubah propertinya di kanvas. Pada layar hingga 480 px, tombol Contoh, Reset, Salin link, dan Unduh .html ada di menu **Menu** pada header. Saat mengetik langsung di editor, mode **Kode manual** mengunci kanvas supaya kode tidak tertimpa. Pilih **Kembali ke kanvas** untuk membuat ulang kode setelah konfirmasi; tersedia pilihan menyalin kode sebelum diganti.
 
-Sudah ada: palet sembilan komponen, properti, kode Python yang dibuat dari kanvas, blok logika yang dipertahankan saat kanvas berubah, pratinjau Stlite, template, reset, tautan berbagi, dan ekspor HTML.
+**Baca ke kanvas** memuat Pyodide 0.27.7 dari CDN dan menjalankan parser `ast` Python. Parser mengenali panggilan tingkat atas yang argumennya literal pada komponen palet; statement lain disimpan sebagai kartu **Kode bebas**. Kartu bebas dapat dipindah, dihapus, dan dilihat, sedangkan isinya diedit di editor. Template **Nilai peserta (CRUD)** memuat kode sumber `nilai_crud.py` utuh. Setelah pembacaan kode, sumber tetap persis sama sampai ada perubahan kartu.
 
-Belum ada: penyimpanan cloud/Sheets, akun, dukungan semua paket Python, serta drag-and-drop. Stlite/Pyodide berjalan di browser dan membutuhkan jaringan.
+Penyimpanan lokal tidak digunakan. Tautan berbagi tetap membawa state melalui URL hash. Unduh `.html` membuat halaman terpisah yang menjalankan kode dengan Stlite.
 
-Uji iframe dengan persis `sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads"` pada Chromium: dokumen utama tetap berjalan dan tes tidak menemukan pesan console error atau request gagal, tetapi aplikasi Stlite **tidak merender** di iframe. Setelah 45 detik, status halaman menampilkan `Python dimuat. Menjalankan kode…`; elemen `.stApp` tetap `data-test-script-state="initial"` dan `data-test-connection-state="INITIAL"` serta konten Streamlit tidak tampil. Buka halaman dari tab/top-level atau hosting statis seperti GitHub Pages atau Cloudflare Pages untuk menjalankannya; jangan membungkusnya dalam iframe sandbox tanpa `allow-same-origin`.
+Batasan: parser hanya memetakan pemanggilan komponen tingkat atas dengan argumen literal yang didukung `ast.literal_eval`; panggilan bertingkat, ekspresi dinamis, dan API Streamlit lain menjadi Kode bebas. Kode bebas tidak dapat diedit melalui kartu. Jalankan kode untuk memeriksa hasilnya.
 
-Skrip verifikasi tersedia di `tests/test_sandbox.py`; screenshot viewport disimpan di `screenshots/`.
+Di iframe dengan `sandbox="allow-scripts allow-forms allow-modals allow-popups allow-downloads"`, kanvas, mode manual, dan parser tetap bisa dipakai tanpa penyimpanan browser. Stlite sendiri tidak merender di iframe sandbox pada pengujian Chromium; buka halaman sebagai tab biasa atau host statis untuk menjalankan aplikasi.
+
+Uji otomatis: `/usr/bin/python3 sandbox/tests/test_sandbox.py`. Screenshot mode manual dan Kode bebas untuk empat viewport ada di `sandbox/screenshots/`.
